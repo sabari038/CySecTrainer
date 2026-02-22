@@ -1,0 +1,71 @@
+/* Custom styles for markdown content that can't be styled easily with Tailwind utility classes */
+
+.content-wrapper a {
+    position: relative;
+    display: inline-block;
+    font-weight: 500;
+}
+
+.content-wrapper a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-cyan);
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+}
+
+.content-wrapper a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+.content-wrapper hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+    margin: 3rem 0;
+}
+
+/* Enhancing code blocks */
+.content-wrapper pre {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.content-wrapper .group:hover pre {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(0, 242, 254, 0.1);
+    border-color: rgba(0, 242, 254, 0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-in {
+    animation: fadeIn 0.7s ease-out forwards, slideUp 0.7s ease-out forwards;
+}
